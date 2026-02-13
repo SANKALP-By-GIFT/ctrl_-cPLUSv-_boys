@@ -1,0 +1,226 @@
+🧪 SDP Open Book Examination
+Project Option: Smart Course Management Portal (Frontend Only SPA)
+
+Duration: 5 Hours (Development)
+Evaluation: 2:00 – 4:00 PM (Demo + GitHub Review)
+Difficulty Level: Medium → Moderate Advanced (MCA Level)
+Backend: ❌ Not Allowed (Use Mock API Only)
+
+📌 Problem Statement
+
+Design and implement a Smart Course Management Portal using React.
+
+The system must simulate:
+
+Student login
+
+Protected dashboard access
+
+Course listing (server state)
+
+Add/Edit course functionality
+
+Client-side persistence
+
+Accessibility improvements
+
+Snapshot testing
+
+The objective is to evaluate:
+
+SPA routing structure
+
+Authentication & protected routes
+
+Server state vs client state separation
+
+Form validation patterns
+
+Context architecture
+
+Testing fundamentals
+
+Accessibility awareness
+
+🎯 SECTION A — CORE REQUIREMENTS (70 Marks)
+1️⃣ Authentication & Protected Routes (15 Marks)
+Functional Requirements
+
+Implement Login page.
+
+Accept:
+
+Username
+
+Password (mock validation)
+
+Simulate token-based authentication.
+
+After login, redirect to:
+
+/dashboard
+
+
+Prevent unauthenticated access to:
+
+/dashboard
+/courses
+
+
+Implement Logout functionality.
+
+Technical Requirements
+
+Use React Router v6.
+
+Create ProtectedRoute component.
+
+Create AuthContext.
+
+Store:
+
+isAuthenticated
+
+user info
+
+mock token
+
+Explain in comments:
+
+Difference between authentication and authorization.
+
+2️⃣ Student Dashboard (10 Marks)
+Route
+/dashboard
+
+Functional Requirements
+
+Display:
+
+Welcome message (student name)
+
+Total enrolled courses
+
+Recently added course
+
+Navigation link to course list
+
+Use reusable summary card components.
+
+3️⃣ Course Listing Page (15 Marks)
+Route
+/courses
+
+Functional Requirements
+
+Display list of courses:
+
+Each course shows:
+
+Course Title
+
+Instructor
+
+Duration
+
+Category
+
+Edit button
+
+Technical Requirements
+
+Fetch courses using React Query:
+
+GET /courses
+
+
+Handle:
+
+Loading state
+
+Error state
+
+Empty state
+
+Use reusable CourseCard component.
+
+4️⃣ Add / Edit Course (Form + Yup) (20 Marks)
+Routes
+/courses/add
+/courses/edit/:courseId
+
+Form Fields
+
+Course Title (required)
+
+Instructor Name (required)
+
+Duration (required, numeric)
+
+Category (dropdown)
+
+Description
+
+Validation Requirements
+
+Use React Hook Form
+
+Use Yup schema validation
+
+Inline error messages
+
+Disable submit when invalid
+
+Submission
+
+Use useMutation from React Query.
+
+Simulate add/edit API.
+
+After submission:
+
+Redirect to /courses
+
+Update list via cache invalidation.
+
+Explain:
+
+Why server state should not be stored directly in Context.
+
+5️⃣ Server State Handling (10 Marks)
+
+You must:
+
+Use useQuery for fetching courses.
+
+Use useMutation for add/edit.
+
+Demonstrate cache invalidation.
+
+Explain difference between:
+
+Client state (auth)
+
+Server state (courses)
+
+6️⃣ Persist State (10 Marks)
+
+Persist:
+
+Authentication state
+
+Course list (optional)
+
+Using:
+
+localStorage
+
+On refresh:
+
+User should remain logged in.
+
+Courses should reload properly.
+
+Explain:
+
+Security limitations of storing tokens in localStorage.
